@@ -27,7 +27,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.watch<FitnessProvider>();
+    final p = 'Provider.of<FitnessProvider>(context)'
     final s = p.s;
 
     return Scaffold(
