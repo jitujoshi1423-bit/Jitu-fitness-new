@@ -10,7 +10,7 @@ class WaterTrackerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.watch<FitnessProvider>();
+    final p = 'Provider.of<FitnessProvider>(context)'
     final s = p.s;
     final pct = ((p.waterMl / p.waterGoalMl) * 100).clamp(0, 100).round();
 
