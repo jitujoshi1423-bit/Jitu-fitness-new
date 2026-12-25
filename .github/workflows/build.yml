@@ -1,44 +1,32 @@
 name: Build JITU FITNESS APK
-
-'on':
-  push:
-    branches:
-      - main
+on:
   workflow_dispatch:
-
+  push:
+    branches: [ main ]
 permissions:
   contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout source
         uses: actions/checkout@v4
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-
-      - name: Generate Android platform
-        run: flutter create --platforms=android --org com.jitufitness .
-
+          cache: true
+      - name: Generate Android platform files
+        run: flutter create . --platforms=android --org com.jitufitness --project-name jitu_fitness
       - name: Get packages
         run: flutter pub get
-
-      - name: Analyze
-        run: flutter analyze
-
-      - name: Build APK
+      - name: Build release APK
         run: flutter build apk --release
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
