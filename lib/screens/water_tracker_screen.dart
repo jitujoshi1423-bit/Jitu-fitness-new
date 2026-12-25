@@ -42,7 +42,7 @@ class WaterTrackerScreen extends StatelessWidget {
             FilledButton.icon(
               onPressed: () {
                 // अपने FitnessProvider के मेथड से जोड़ें, जैसे:
-                // Provider.of<FitnessProvider>(context, listen: false).addWater(250);
+                 Provider.of<FitnessProvider>(context, listen: false).addWater(250);
               },
               icon: const Icon(Icons.add),
               label: const Text('Add Water'),
